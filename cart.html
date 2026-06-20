@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart - LUXORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Your Cart 🛒</h1>
+
+<div id="cart-items"></div>
+
+<h2 id="total"></h2>
+
+<button onclick="checkout()">Checkout</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cart-items");
+let total = 0;
+
+cart.forEach(item => {
+    let div = document.createElement("div");
+    div.classList.add("product");
+
+    div.innerHTML = `
+        <h3>${item.name}</h3>
+        <p>₹${item.price}</p>
+    `;
+
+    container.appendChild(div);
+    total += item.price;
+});
+
+document.getElementById("total").innerText = "Total: ₹" + total;
+
+function checkout() {
+    alert("Order placed successfully 🎉");
+    localStorage.removeItem("cart");
+    location.reload();
+}
+</script>
+
+</body>
+</html>

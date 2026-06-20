@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LUXORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>LUXORA</h2>
+
+        <input type="text" id="search" placeholder="Search..." onkeyup="searchProduct()">
+
+        <ul>
+            <li onclick="filterProduct('all')">Home</li>
+            <li onclick="filterProduct('tshirt')">T-Shirts</li>
+            <li onclick="filterProduct('jeans')">Jeans</li>
+            <li onclick="filterProduct('jacket')">Jackets</li>
+            <li onclick="goToCart()">Cart (<span id="cart-count">0</span>)</li>
+        </ul>
+    </div>
+
+    <h1>Luxury Fashion Store</h1>
+
+    <div class="container">
+
+        <div class="product tshirt">
+            <h2>T-Shirt</h2>
+            <img src="https://i.pinimg.com/originals/81/b9/98/81b998d713558aa9a87a93bc03eb2599.png">
+            <p>₹500</p>
+            <button onclick="addToCart('T-Shirt',500)">Add to Cart</button>
+            <button onclick="buyNow()">Buy Now</button>
+        </div>
+
+        <div class="product jeans">
+            <h2>Jeans</h2>
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d">
+            <p>₹1200</p>
+            <button onclick="addToCart('Jeans',1200)">Add to Cart</button>
+            <button onclick="buyNow()">Buy Now</button>
+        </div>
+
+        <div class="product jacket">
+            <h2>Jacket</h2>
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+            <p>₹2000</p>
+            <button onclick="addToCart('Jacket',2000)">Add to Cart</button>
+            <button onclick="buyNow()">Buy Now</button>
+        </div>
+
+    </div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.length;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function buyNow() {
+    alert("Proceeding to payment 💳");
+}
+
+function goToCart(){
+    window.location.href="cart.html";
+}
+
+// FILTER
+function filterProduct(category) {
+    let items = document.querySelectorAll(".product");
+
+    items.forEach(item => {
+        if (category === "all" || item.classList.contains(category)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+// SEARCH
+function searchProduct() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let items = document.querySelectorAll(".product");
+
+    items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
